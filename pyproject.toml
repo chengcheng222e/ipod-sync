@@ -1,0 +1,28 @@
+[project]
+name = "ipod-sync"
+version = "0.1.0"
+description = "Sync a local music library to a disk-mode iPod Classic without Apple Music or iTunes"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = [
+    "pygpod[tags,artwork,usb]>=0.2.3",
+    "mutagen>=1.47",
+    "Pillow>=10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+ipod-sync = "ipod_sync.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["ipod_sync*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
